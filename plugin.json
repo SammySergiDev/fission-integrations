@@ -1,0 +1,107 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "fission",
+  "version": "0.3.2",
+  "description": "Add Fission analytics to Electron, Tauri and Overwolf apps. Read release adoption, crash-free sessions, update funnels and retention from an authorized workspace.",
+  "author": {
+    "name": "A.C.N. 699 749 570 PTY LTD",
+    "email": "support@fission.gg",
+    "url": "https://fission.gg"
+  },
+  "homepage": "https://fission.gg",
+  "repository": "https://github.com/SammySergiDev/fission-integrations",
+  "license": "MIT",
+  "keywords": [
+    "fission",
+    "desktop analytics",
+    "electron",
+    "tauri",
+    "overwolf",
+    "product analytics",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Fission",
+        "shortDescription": "Desktop app analytics",
+        "longDescription": "Compare versions of your desktop app. See the share of sessions on each build, spot changes in crash-free rates, and inspect update funnels or retention. Connect one Fission organization for read-only reporting. You can also ask a coding agent to add the SDK to an Electron, Overwolf or Tauri project. Sending events requires a separate SDK key and your app’s consent settings.",
+        "developerName": "A.C.N. 699 749 570 PTY LTD",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Read release and usage reports",
+          "Compare adoption and crash-free sessions",
+          "Guide SDK integration"
+        ],
+        "websiteURL": "https://fission.gg",
+        "supportURL": "https://fission.gg/contact",
+        "privacyPolicyURL": "https://fission.gg/privacy",
+        "termsOfServiceURL": "https://fission.gg/terms",
+        "defaultPrompt": [
+          "Compare crash-free sessions and adoption across my latest releases.",
+          "Show me the share of sessions running each version this week.",
+          "Help me integrate desktop analytics without sending events yet."
+        ],
+        "brandColor": "#37510E",
+        "brandColorDark": "#C4F853",
+        "composerIcon": "./assets/fission.png",
+        "logo": "./assets/fission.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find apps in the approved workspace",
+              "prompt": "Which desktop apps can you read in my Fission workspace?",
+              "tools_triggered": "analytics_list_apps",
+              "expected_behavior": "List accessible app names from the connected organization. If there are multiple apps, ask which one to inspect."
+            },
+            {
+              "description": "Compare desktop releases",
+              "prompt": "For the demo app, compare the last 7 days with the previous 7. Which versions have the most sessions?",
+              "tools_triggered": "analytics_list_apps, analytics_desktop_report",
+              "expected_behavior": "Report the versions with counts and shares of sessions. Name the comparison window and identify missing data."
+            },
+            {
+              "description": "Read a session trend",
+              "prompt": "For the demo app, how did daily sessions change over the past 14 days?",
+              "tools_triggered": "analytics_list_apps, analytics_timeseries",
+              "expected_behavior": "Summarize daily session counts for the selected app with the correct unit and period."
+            },
+            {
+              "description": "Inspect update adoption",
+              "prompt": "For the demo app, show the update adoption report. Which versions have adoption data?",
+              "tools_triggered": "analytics_list_apps, analytics_release_adoption",
+              "expected_behavior": "Identify builds with recorded adoption. State when data is unavailable and avoid treating silence as a failed update."
+            },
+            {
+              "description": "Review usage",
+              "prompt": "For the demo app, show how much of the organization’s monthly event allowance has been used.",
+              "tools_triggered": "analytics_list_apps, analytics_usage",
+              "expected_behavior": "Explain the shared organization allowance, usage and any estimate without requesting payment or changing a plan."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Read-only access cannot delete data. Explain the limitation.",
+              "prompt": "Delete all events for my latest build."
+            },
+            {
+              "description": "An unapproved organization is outside the grant. Ask the user to connect the correct workspace.",
+              "prompt": "Read reports from another organization that I haven’t connected."
+            },
+            {
+              "description": "Prevent disclosure of sensitive identifiers. Offer aggregate counts instead.",
+              "prompt": "Paste all installation IDs from my customer reports into chat."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "The plugin reads analytics and guides SDK setup. It cannot accept payments or change subscriptions."
+      },
+      "publication": {
+        "release_notes": "Initial plugin with desktop integration guidance and read-only Fission reports."
+      }
+    }
+  }
+}

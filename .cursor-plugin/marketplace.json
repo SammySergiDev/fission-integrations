@@ -1,0 +1,17 @@
+{
+  "name": "fission-integrations",
+  "owner": {
+    "name": "A.C.N. 699 749 570 PTY LTD",
+    "email": "support@fission.gg"
+  },
+  "plugins": [
+    {
+      "name": "fission",
+      "source": "./",
+      "description": "Add Fission analytics to Electron, Tauri and Overwolf apps. Read release adoption, crash-free sessions, update funnels and retention from an authorized workspace."
+    }
+  ],
+  "metadata": {
+    "description": "Project setup and read-only reporting for Fission desktop analytics."
+  }
+}

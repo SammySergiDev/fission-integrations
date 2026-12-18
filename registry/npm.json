@@ -1,0 +1,16 @@
+{
+  "registryType": "npm",
+  "identifier": "@fissiongg/mcp",
+  "version": "0.3.2",
+  "transport": {
+    "type": "stdio"
+  },
+  "environmentVariables": [
+    {
+      "name": "FISSION_API_TOKEN",
+      "description": "A Fission organization read token. Configure it in your MCP client's secret settings.",
+      "isRequired": true,
+      "isSecret": true
+    }
+  ]
+}

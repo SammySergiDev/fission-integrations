@@ -1,0 +1,20 @@
+{
+  "name": "fission-integrations",
+  "interface": {
+    "displayName": "Fission"
+  },
+  "plugins": [
+    {
+      "name": "fission",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

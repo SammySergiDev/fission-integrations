@@ -1,0 +1,26 @@
+{
+  "name": "fission",
+  "version": "0.3.2",
+  "description": "Add Fission analytics to Electron, Tauri and Overwolf apps. Read release adoption, crash-free sessions, update funnels and retention from an authorized workspace.",
+  "author": {
+    "name": "A.C.N. 699 749 570 PTY LTD",
+    "email": "support@fission.gg"
+  },
+  "homepage": "https://fission.gg",
+  "repository": "https://github.com/SammySergiDev/fission-integrations",
+  "license": "MIT",
+  "keywords": [
+    "fission",
+    "desktop analytics",
+    "electron",
+    "tauri",
+    "overwolf",
+    "product analytics",
+    "mcp"
+  ],
+  "displayName": "Fission",
+  "category": "developer-tools",
+  "logo": "assets/fission.png",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}
