@@ -1,6 +1,6 @@
 {
   "name": "fission",
-  "version": "0.3.3",
+  "version": "0.4.0",
   "description": "Track completed tasks in Electron, Tauri or Overwolf. Check setup, count actions and compare releases with read-only Fission reports.",
   "author": {
     "name": "A.C.N. 699 749 570 PTY LTD",

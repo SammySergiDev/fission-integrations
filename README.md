@@ -24,7 +24,7 @@ Try a request like this. Replace “export” with something people finish in yo
 
 > Add Fission analytics to this app. Preserve our consent controls and track a successful export without filenames or personal data. Run the offline check and show me the changes. Ask before sending anything.
 
-After installing `@fissiongg/sdk@0.3.2`, run `npx --no-install fission doctor --strict --json` in the desktop project. This checks the local SDK installation and recording without sending anything.
+After installing `@fissiongg/sdk@0.4.0`, run `npx --no-install fission doctor --strict --json` in the desktop project. This checks the local SDK installation and recording without sending anything.
 
 If you have one Free app, save it for the real build. Stay offline until an approved launch.
 
@@ -87,6 +87,6 @@ Install the individual skills with `npx skills add SammySergiDev/fission-integra
 
 ## Help and license
 
-For connection issues, see [troubleshooting](https://docs.fission.gg/guide/mcp#troubleshoot-a-connection) or [contact Fission](https://fission.gg/contact). For clients that launch a local process, use `@fissiongg/mcp@0.3.2` with the [stdio guide](https://docs.fission.gg/guide/mcp#local). Keep the organization read token in the client's secret settings, separate from the app.
+For connection issues, see [troubleshooting](https://docs.fission.gg/guide/mcp#troubleshoot-a-connection) or [contact Fission](https://fission.gg/contact). For clients that launch a local process, use `@fissiongg/mcp@0.4.0` with the [stdio guide](https://docs.fission.gg/guide/mcp#local). Keep the organization read token in the client's secret settings, separate from the app.
 
 The integration files are [MIT licensed](LICENSE). Fission is a hosted service operated by A.C.N. 699 749 570 PTY LTD. [Privacy](https://fission.gg/privacy) · [Terms](https://fission.gg/terms)
