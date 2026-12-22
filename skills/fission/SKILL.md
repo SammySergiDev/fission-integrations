@@ -1,39 +1,51 @@
 ---
 name: fission
-description: Add or verify Fission product analytics in an Electron, Overwolf or Tauri desktop app. Use when the developer requests desktop telemetry, sessions, feature adoption, updates or crash rates with Fission.
+description: Add Fission to Electron, Tauri or Overwolf when someone asks to track a task, see if a feature gets used, or set up desktop analytics. Test locally first. Use fission-reports to read existing data.
 ---
 
-# Add Fission to a desktop app
+# Track one task that matters
 
-Work in the desktop package. Inspect its entry points, lockfile, existing trackers and consent UI first. Extend a working integration in place. Ask before replacing a provider, sending production events or changing consent defaults.
+Start with what someone finishes in the app. For “Can I tell if people use exports?”, count one completed file write. A click, cancellation or failed save is not a completion.
 
-## Choose the owner of the session
+1. If you cannot edit the project, ask the user to open the desktop project folder in a coding assistant. Offer the [chat example](https://fission.gg/agents#example) if they only want to try a report. Stop there. Never claim you installed anything.
+2. Find the desktop package, its lockfile, entry point, consent settings and existing tracking. Use the repository to answer technical questions. If several targets or outcomes fit, ask one short question in the user’s words. Never inspect secret values.
+3. Reuse a working integration and event names. Ask before replacing a provider or changing consent defaults. If persistent installation IDs are prohibited, stop and explain that Fission uses one.
 
-- **Electron 28+** — initialize `initElectronAnalytics({ app, BrowserWindow, apiKey })` from `@fissiongg/sdk/electron` once in main, before readiness. It starts sessions, detects process crashes and flushes on quit. Connect an existing updater with `trackAutoUpdater`. Use the preload bridge for renderers. [Electron guide](https://docs.fission.gg/quickstart/electron.md)
-- **Overwolf native** — use `createBrowserAnalytics` in the background window, the version from the manifest, `startSession()` and `attachOverwolfTracking`. Dispose listeners on teardown. [Overwolf guide](https://docs.fission.gg/quickstart/overwolf.md)
-- **Overwolf Electron** — own the client in main. Forward window events over the narrow preload bridge and attach Overwolf tracking in the window. [Overwolf Electron guide](https://docs.fission.gg/quickstart/ow-electron.md)
-- **Tauri 2.13+** — use the Rust plugin in the existing builder and add `fission:default` to the right capability. Keep the key in Rust. The webview uses `createTauriAnalytics({})` from `@fissiongg/sdk/tauri`. [Tauri guide](https://docs.fission.gg/quickstart/tauri.md)
-- **Standalone desktop renderer** — use `@fissiongg/sdk/browser` only if there is no main-process bridge. [Renderer guide](https://docs.fission.gg/quickstart/browser.md)
+## Install the published client
 
-If the owner is unclear, ask. Avoid initializing a second session in a renderer.
+Use the app’s package manager. For npm run `npm install @fissiongg/sdk@0.3.2`. With pnpm, Yarn or Bun use `add @fissiongg/sdk@0.3.2`. A [direct download](https://fission.gg/downloads/fissiongg-sdk-0.3.2.tgz) is also available. Verify downloads against the [manifest](https://fission.gg/downloads/manifest.json).
 
-## Install and configure
+Read the selected app’s SDK ingest key via `FISSION_API_KEY` in the host’s configuration. If it’s missing, skip initialization and point the developer to [app setup](https://app.fission.gg/signup). Keep credentials out of logs, source control and chat. Never ship read tokens. A key compiled into an app is recoverable.
 
-1. Use the existing package manager. For npm run `npm install @fissiongg/sdk@0.3.2`. For pnpm, Yarn or Bun use `add @fissiongg/sdk@0.3.2`. Keep the lockfile. If npm is unavailable, verify [the SDK archive](https://fission.gg/downloads/fissiongg-sdk-0.3.2.tgz) against the [download manifest](https://fission.gg/downloads/manifest.json) and install that exact archive.
-2. For Tauri also add `@tauri-apps/api@^2` if missing. Run `cargo add --manifest-path src-tauri/Cargo.toml tauri-plugin-fission@0.1.2`. If crates.io is unavailable, verify [the plugin archive](https://fission.gg/downloads/tauri-plugin-fission-0.1.2.zip) against the download manifest. Extract under `vendor/` at the project root and use `cargo add --manifest-path src-tauri/Cargo.toml --path vendor/tauri-plugin-fission`. Preserve existing plugins and capabilities.
-3. Use the developer's per-app SDK ingest token via `FISSION_API_KEY` in their environment or build configuration. Never print, paste into chat or commit a real token. Do not use an organization read token, OAuth token or app UUID. A packaged app cannot rely on a developer shell. Use its existing runtime or build configuration. Desktop binaries can expose embedded keys, so use separate keys for development and production.
-4. Skip initialization when the key is missing. The developer can create the app at [Fission](https://app.fission.gg/signup) and set the key locally. Do not rotate a key to complete setup.
-5. Respect the app's analytics choice before starting a session. If opt-in is needed, [default all categories to denied](https://docs.fission.gg/guide/privacy.md) before initialization. In Tauri set `.require_consent()` on the Rust builder before `.build()`. Verify that no product events are recorded before permission or replayed after withdrawal. Propagate withdrawal and avoid collecting emails, filenames, free text or tokens. Leave click and exception capture off unless requested. See [consent and setup](https://docs.fission.gg/guide/integration.md).
-6. Add one meaningful product action at its success boundary, such as `export.completed`. Use short stable names and bounded properties. The [event catalog](https://docs.fission.gg/guide/signals.md) covers automatic events.
+## Choose one owner for the session
 
-## Verify and report
+- [Electron 28+](https://docs.fission.gg/quickstart/electron.md) — initialize `initElectronAnalytics` from `@fissiongg/sdk/electron` once in main with `app`, `BrowserWindow` and `apiKey`. Register before readiness when consent allows. Use the preload bridge for renderer events. Follow the [privacy guide](https://docs.fission.gg/guide/privacy.md) for delayed startup.
+- [Overwolf Electron](https://docs.fission.gg/quickstart/ow-electron.md) — keep the Electron main client. Use the narrow preload API and `attachOverwolfTracking` in the Overwolf window.
+- [Native Overwolf](https://docs.fission.gg/quickstart/overwolf.md) — use `createBrowserAnalytics` from `@fissiongg/sdk/browser` in the background window. Read the manifest version, start one session, attach `attachOverwolfTracking` and dispose on teardown. For apps built on Electron, use the main process instead.
+- [Standalone desktop renderer](https://docs.fission.gg/quickstart/browser.md) — when there’s no process bridge, use `createBrowserAnalytics` with the app version. Start one session after consent and close it on teardown.
+- [Tauri 2.13+](https://docs.fission.gg/quickstart/tauri.md) — keep the key and session in Rust. Run `cargo add --manifest-path src-tauri/Cargo.toml tauri-plugin-fission@0.1.2` and add `@tauri-apps/api@^2` if missing. For a [source install](https://fission.gg/downloads/tauri-plugin-fission-0.1.2.zip) extract into `vendor/` first and follow the guide.
 
-Run `npx --no-install fission doctor --strict --json` or the equivalent local package binary. It tests the installed SDK offline. It cannot prove the app is wired, validate a token or confirm delivery. Run the host's typecheck, tests and build. Check that opting out prevents collection.
+For a new Tauri integration, use `.require_consent().track_focus(false).capture_crashes(false)` on the plugin builder. Scope permissions to trusted local webviews. Grant the event view `fission:allow-session-id` for the connection probe and `fission:allow-track` to send events with `createTauriAnalytics({})` from `@fissiongg/sdk/tauri`. Reserve `fission:allow-set-consent` for trusted settings. Verify a saved choice before quitting. Retry failed withdrawals. A stale grant can restart collection before the webview loads. If the app cannot confirm a saved withdrawal, skip plugin registration on restart until its own durable preference permits it.
 
-For a synthetic delivery check, get explicit permission first. Confirm `FISSION_API_KEY` belongs to a dedicated development app. Explain that one synthetic session start and one `fission.setup_verified` event will appear in its analytics and count toward usage. Only then run `npx --no-install fission doctor --strict --json --send-development-event` once. Never run this automatically or against production.
+## Check the user’s choice
 
-`accepted` means the API accepted both records. To confirm visibility, use OAuth MCP `analytics_verify_setup` with the development `appId` from `analytics_list_apps` and the returned `eventId`. Recheck that ID if processing takes time. For command-line verification, the developer can set `FISSION_APP_ID` and `FISSION_READ_TOKEN` in a separate trusted terminal before the authorized check. Keep read credentials out of the app, its environment files, builds and chat. Even when `liveVerified` is true, test the actual app separately.
+Read the app’s [consent policy](https://docs.fission.gg/guide/privacy.md) before initialization. In opt-in flows, wait for a grant. Never assume a storage failure means consent. Honor withdrawal and test a restart. Keep optional click and exception capture off unless requested. Recheck the current choice before startup, including any saved grant. Use bounded properties without personal details, paths, filenames, tokens or free text.
 
-Electron suppresses unpackaged builds by default. Gate `sendInDevelopment` on `process.env.FISSION_SEND_DEV === '1'` and set the flag only for an authorized local test. With permission and a development key, run the app, trigger the action and confirm it in [Events](https://app.fission.gg/app/events). Distinguish a local recording, a dashboard test and a real desktop event. If you cannot observe delivery, leave live verification pending. Report changed files, what gets collected and the checks performed. Use [troubleshooting](https://docs.fission.gg/guide/troubleshooting.md) for a missing event.
+Record one action, such as `project.exported` after a completed write. Use the real build version and no custom properties by default. Ensure repeated callbacks cannot double-count one success. Tracking failures must never interrupt the task. Review the [automatic signals](https://docs.fission.gg/guide/signals.md) before adding more.
 
-For analytics questions, connect the hosted [MCP server](https://app.fission.gg/mcp) through OAuth with the developer's approval. Use `analytics_list_apps` to resolve the public app ID. Prefer aggregate tools and avoid copying raw user data into a conversation. [MCP guide](https://docs.fission.gg/guide/mcp.md)
+## Verify locally first
+
+Keep the Free app slot for the real build. The dashboard’s keyless preview works without creating an app or sending events. Skip development sends if there is no dedicated development app.
+
+Run the local binary without a key, for example `npx --no-install fission doctor --strict --json`. It checks installation and offline recording. Run the app’s type check, tests and build. Use a local fake recorder to test one success, failure, cancellation and withdrawal across restart. Verify that a missing key and a denied choice prevent collection. Keep all tests offline even if an app key is configured.
+
+Stop here by default. Tell the user what changed, how you tested it, what is still unknown and the single next thing to try. For example, “I added one export event and checked it locally. Delivery is still unverified. Next, open the setup checklist in Fission.” Never claim a test you did not run.
+
+## Only if the user wants a live check
+
+1. **Ask for explicit permission before sending a development event.** Confirm a dedicated development key. Explain that one synthetic session start and one `fission.setup_verified` event will appear and count toward usage. Only then run `npx --no-install fission doctor --strict --json --send-development-event` once. Never send it to production.
+2. With approval, connect the [hosted MCP server](https://app.fission.gg/mcp) via OAuth and use `analytics_list_apps` and `analytics_verify_setup` with the returned `eventId` and matching `appId`. Recheck the same ID if pending. Queue acceptance alone cannot prove report visibility. Dashboard activity is app-wide. See [verification](https://docs.fission.gg/guide/mcp.md).
+3. Get permission to run the actual app with the development key. Electron suppresses unpackaged sending by default. Gate `sendInDevelopment` on `process.env.FISSION_SEND_DEV === '1'`. Set `FISSION_SEND_DEV=1` only for this test, then unset it. Trigger the successful action and look for its name and version in [Events](https://app.fission.gg/app/events). Keep this check separate from the synthetic test.
+4. A synthetic test can pass all five connection checks. With approval, read the actual app separately, without `eventId`. Check `realSessionVisible` and `realActionVisible` for the last 30 days. If either is missing or null, report it as unknown. Never send an event just to make a check pass.
+
+Use the [troubleshooting guide](https://docs.fission.gg/guide/troubleshooting.md) if the real action is missing.

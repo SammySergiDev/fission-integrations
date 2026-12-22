@@ -1,7 +1,7 @@
 {
   "name": "fission",
   "version": "0.3.2",
-  "description": "Add Fission analytics to Electron, Tauri and Overwolf apps. Read release adoption, crash-free sessions, update funnels and retention from an authorized workspace.",
+  "description": "Track completed tasks in Electron, Tauri or Overwolf. Check setup, count actions and compare releases with read-only Fission reports.",
   "author": {
     "name": "A.C.N. 699 749 570 PTY LTD",
     "email": "support@fission.gg"

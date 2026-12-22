@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "fission",
   "version": "0.3.2",
-  "description": "Add Fission analytics to Electron, Tauri and Overwolf apps. Read release adoption, crash-free sessions, update funnels and retention from an authorized workspace.",
+  "description": "Track completed tasks in Electron, Tauri or Overwolf. Check setup, count actions and compare releases with read-only Fission reports.",
   "author": {
     "name": "A.C.N. 699 749 570 PTY LTD",
     "email": "support@fission.gg",
@@ -25,7 +25,7 @@
       "interface": {
         "displayName": "Fission",
         "shortDescription": "Desktop app analytics",
-        "longDescription": "Compare versions of your desktop app. See the share of sessions on each build, spot changes in crash-free rates, and inspect update funnels or retention. Connect one Fission organization for read-only reporting. You can also ask a coding agent to add the SDK to an Electron, Overwolf or Tauri project. Sending events requires a separate SDK key and your app’s consent settings.",
+        "longDescription": "Start by asking whether Fission is working. Count how often a task finishes or compare two releases with sample sizes. Share only the counts you choose or approve read access to one Fission organization. A coding assistant can install tracking in Electron, Tauri or Overwolf and test it locally. Sending events needs a separate SDK key and the app’s consent controls.",
         "developerName": "A.C.N. 699 749 570 PTY LTD",
         "category": "Developer Tools",
         "capabilities": [
@@ -38,9 +38,9 @@
         "privacyPolicyURL": "https://fission.gg/privacy",
         "termsOfServiceURL": "https://fission.gg/terms",
         "defaultPrompt": [
-          "Compare crash-free sessions and adoption across my latest releases.",
-          "Show me the share of sessions running each version this week.",
-          "Help me integrate desktop analytics without sending events yet."
+          "Is Fission working? Tell me what you can verify and one next step.",
+          "How often did people finish a task this week? Ask which task first.",
+          "Add analytics to this app and test locally. Ask before sending data."
         ],
         "brandColor": "#37510E",
         "brandColorDark": "#C4F853",
@@ -100,7 +100,7 @@
         "commerce_description": "The plugin reads analytics and guides SDK setup. It cannot accept payments or change subscriptions."
       },
       "publication": {
-        "release_notes": "Initial plugin with desktop integration guidance and read-only Fission reports."
+        "release_notes": "First setup checks, a chat example and read-only daily action reports."
       }
     }
   }
