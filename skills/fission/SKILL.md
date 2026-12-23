@@ -13,7 +13,7 @@ Start with what someone finishes in the app. For “Can I tell if people use exp
 
 ## Install the published client
 
-Use the app’s package manager. For npm run `npm install @fissiongg/sdk@0.5.0`. With pnpm, Yarn or Bun use `add @fissiongg/sdk@0.5.0`. A [direct download](https://fission.gg/downloads/fissiongg-sdk-0.5.0.tgz) is also available. Verify downloads against the [manifest](https://fission.gg/downloads/manifest.json).
+Use the app’s package manager. For npm run `npm install @fissiongg/sdk@0.5.1`. With pnpm, Yarn or Bun use `add @fissiongg/sdk@0.5.1`. A [direct download](https://fission.gg/downloads/fissiongg-sdk-0.5.1.tgz) is also available. Verify downloads against the [manifest](https://fission.gg/downloads/manifest.json).
 
 Read the selected app’s SDK ingest key from the `FISSION_API_KEY` environment variable. Tauri needs it when Rust compiles. Show the developer [how to set it](https://docs.fission.gg/quickstart/index.md#set-your-key) in their own terminal. If it’s missing, skip initialization and point the developer to [app setup](https://app.fission.gg/signup). A packaged app cannot see a developer’s shell. In Electron, [add the key at build time](https://docs.fission.gg/quickstart/electron.md#packaged-key) through the existing build config, or name this as the next step. Keep credentials out of logs, source control and chat. Never ship read tokens. A key compiled into an app is recoverable.
 
