@@ -100,7 +100,7 @@
         "commerce_description": "The plugin reads analytics and guides SDK setup. It cannot accept payments or change subscriptions."
       },
       "publication": {
-        "release_notes": "Installs SDK 0.5.1. Electron apps stop sending as soon as the connection drops, and start a session when someone opts in during startup."
+        "release_notes": "Setup now uses SDK 0.5.1. Electron apps check the connection before starting each batch, and start a session when someone opts in during startup."
       }
     }
   }
