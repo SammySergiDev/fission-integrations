@@ -3,7 +3,7 @@
   "name": "io.github.SammySergiDev/fission",
   "title": "Fission Desktop Analytics",
   "description": "Compare desktop releases, crash-free sessions, retention and update adoption in Fission.",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "repository": {
     "url": "https://github.com/SammySergiDev/fission-integrations",
     "source": "github"
