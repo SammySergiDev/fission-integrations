@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "fission",
-  "version": "0.5.3",
+  "version": "0.5.4",
   "description": "Track completed tasks in Electron, Tauri or Overwolf. Check setup, count actions and compare releases with read-only Fission reports.",
   "author": {
     "name": "A.C.N. 699 749 570 PTY LTD",
@@ -100,7 +100,7 @@
         "commerce_description": "The plugin reads analytics and guides SDK setup. It cannot accept payments or change subscriptions."
       },
       "publication": {
-        "release_notes": "Setup now records Overwolf Electron overlay hotkeys in the main process, where Overwolf reports them."
+        "release_notes": "Setup now pins SDK 0.5.3 and Tauri plugin 0.3.2. The reporting skill explains how hosted funnels count steps in the same second and how to copy a daily trend for an AI assistant."
       }
     }
   }
