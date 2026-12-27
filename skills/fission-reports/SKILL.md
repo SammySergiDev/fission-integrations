@@ -28,7 +28,7 @@ For older servers such as local 0.3.2, use `analytics_list_apps` only if the ID 
 
 Use the exact stored custom event name. If unclear, check `analytics_event_dictionary` with a small limit or `analytics_top_events` on older clients. Ask which outcome to count. Avoid automatic and test events. A missing ranked entry cannot establish zero usage.
 
-Call `analytics_event_trend` for seven days unless the user chose a period. Preserve spelling and any requested version. Report the time zone and coverage. Separate today so far. Never invent missing dates, compare partial days with full days or infer distinct people from occurrences. Counts can include tests and repeats. If the tool is missing, use **Dictionary → Events → Show daily trend → Ask AI** to share only counts.
+Call `analytics_event_trend` for seven days unless the user chose a period. Preserve spelling and any requested version. Report the time zone and coverage. Separate today so far. Never invent missing dates, compare partial days with full days or infer distinct people from occurrences. Counts can include tests and repeats. If the tool is missing, use **Dictionary → Events → Show daily trend → Share → Copy for an AI assistant** and review the prompt before sharing.
 
 ## Other questions
 
@@ -40,7 +40,7 @@ Call `analytics_event_trend` for seven days unless the user chose a period. Pres
 
 **Is the latest build healthy?** Use `review_release` when available or call `analytics_release_intelligence`. Report both versions, the observation window and sample sizes. If available, use `analytics_crash_free` for per-build denominators. Session starts and sessions with observed events can differ. Separate percentage points from relative changes. Check whether both builds record the same signals. A 100% crash-free rate can also mean crash capture is off. Check actual launches separately from downloads. Avoid attributing a cause or recommending a rollout when history or samples are inadequate.
 
-**Are we tracking the intended workflow?** Use `audit_tracking` when available or inspect `analytics_event_dictionary` and `analytics_sdk_versions` when available. On older clients, start with `analytics_top_events`. A missing name in a ranked list may fall outside the sample. Confirm the actual start and finish names before calling `analytics_funnel`.
+**Are we tracking the intended workflow?** Use `audit_tracking` when available or inspect `analytics_event_dictionary` and `analytics_sdk_versions` when available. On older clients, start with `analytics_top_events`. A missing name in a ranked list may fall outside the sample. Confirm the actual start and finish names before calling `analytics_funnel`. Steps recorded in the same second count in funnel order on the hosted service; their exact order within that second is unknown.
 
 ## If evidence is missing
 
